@@ -8,9 +8,9 @@ Python-пакетов по PyPI JSON API. В рабочем коде тольк�
 PlantUML используется исключительно для рисования уже построенного графа.
 
 Исправления замечаний и результаты проверки: [VALIDATION](docs/VALIDATION.md).
-Актуальные версии этапов: `practical-2-stage-1` … `practical-2-stage-5`.
+Актуальные версии этапов: `stage-1` … `stage-5`.
 Для проверки отдельных этапов используйте эти ветки: исторические коммиты
-этапов 2–4 сохраняют прежние нарушения. Финальная версия — `practical-2`.
+этапов 2–4 сохраняют прежние нарушения. Финальная версия — `main`.
 
 ## Быстрый запуск
 
@@ -185,13 +185,14 @@ PNG из `build/` исключены из Git как бинарные артеф
 
 ## Публикация
 
-Работа №2 размещается в отдельной ветке `practical-2` репозитория
-[Ksuhenich/config-management-24](https://github.com/Ksuhenich/config-management-24/tree/practical-2).
-Ветка `main` содержит первую практическую и имеет отдельную историю.
-Для получения именно второй работы:
+Работа №2 размещена в отдельном репозитории
+[Ksuhenich/practice-2-variant-24](https://github.com/Ksuhenich/practice-2-variant-24).
+Готовая работа находится в `main`, исправленные этапы — в `stage-1` … `stage-5`.
+История пяти этапов второй работы сохранена.
 
 ```sh
-git clone --branch practical-2 --single-branch https://github.com/Ksuhenich/config-management-24.git
+git clone https://github.com/Ksuhenich/practice-2-variant-24.git
+cd practice-2-variant-24
 ```
 
 При клонировании история загружается автоматически.
