@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam backgroundColor #F6F8FC
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam componentStyle rectangle
+title Python dependency graph: requests
+legend bottom
+  A --> B : A requires B
+endlegend
+component "certifi\n2026.10.23" as n0 #FFFFFF
+component "charset-normalizer\n3.5.2" as n1 #FFFFFF
+component "idna\n3.20" as n2 #FFFFFF
+component "requests\n2.34.2" as n3 #D8E9FF
+component "urllib3\n2.8.0" as n4 #FFFFFF
+n3 --> n0
+n3 --> n1
+n3 --> n2
+n3 --> n4
+@enduml

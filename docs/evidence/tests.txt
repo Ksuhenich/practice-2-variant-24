@@ -1,0 +1,53 @@
+test_extended_parameters (test_config.ConfigTests.test_extended_parameters)
+Ошибки настроек рендеринга и лимитов возвращают код 2. ... ok
+test_invalid_parameters (test_config.ConfigTests.test_invalid_parameters)
+Ошибки имени, URL, файла, фильтра и режима имеют код 2. ... ok
+test_valid (test_config.ConfigTests.test_valid)
+Параметры по умолчанию и фильтр сохраняются. ... ok
+test_cycle_has_no_installation_order (test_graph.GraphTests.test_cycle_has_no_installation_order)
+Не выдавать произвольный порядок цикла за топологический. ... ok
+test_cycles (test_graph.GraphTests.test_cycles)
+Цикл и петля не приводят к бесконечному обходу. ... ok
+test_deep_chain (test_graph.GraphTests.test_deep_chain)
+Цепочка длиннее лимита рекурсии обходится явным стеком. ... ok
+test_diamond (test_graph.GraphTests.test_diamond)
+Общая зависимость единственна, недостижимый X не включен. ... ok
+test_filter (test_graph.GraphTests.test_filter)
+Отфильтрованная ветка целиком не обходится. ... ok
+test_installation_order (test_graph.GraphTests.test_installation_order)
+Каждая зависимость предшествует использующему ее пакету. ... ok
+test_invalid_test_files (test_graph.GraphTests.test_invalid_test_files)
+Дефектные JSON-графы не принимаются. ... ok
+test_missing_node_and_limit (test_graph.GraphTests.test_missing_node_and_limit)
+Ненайденный корень и слишком большой граф дают ошибку. ... ok
+test_propagate_extras (test_graph.GraphTests.test_propagate_extras)
+Повторно раскрыть пакет при появлении нового extra в другой ветке. ... ok
+test_broken_metadata (test_repository.RepositoryTests.test_broken_metadata)
+Отсутствующий info дает управляемую ошибку. ... ok
+test_json_and_cache (test_repository.RepositoryTests.test_json_and_cache)
+Повторный запрос не обращается к сети. ... ok
+test_extras_and_names (test_repository.RequirementTests.test_extras_and_names)
+Имя и extras нормализуются; версионное ограничение сохранено. ... ok
+test_invalid_requirements (test_repository.RequirementTests.test_invalid_requirements)
+Некорректные данные не исполняются и не игнорируются. ... ok
+test_marker_precedence (test_repository.RequirementTests.test_marker_precedence)
+and вычисляется раньше or, скобки меняют приоритет. ... ok
+test_version_operators (test_repository.RequirementTests.test_version_operators)
+Совместимые версии, нулевые компоненты, wildcard и включение. ... ok
+test_cli_order_and_errors (test_visualization.VisualizationTests.test_cli_order_and_errors)
+Реальный CLI: ромб успешен, цикл возвращает код ошибки. ... ok
+test_cycle_color (test_visualization.VisualizationTests.test_cycle_color)
+Циклические ребра получают заметный цвет. ... ok
+test_edges_and_leaf (test_visualization.VisualizationTests.test_edges_and_leaf)
+Узлы и ребра присутствуют, в том числе у графа без ребер. ... ok
+test_encoding_roundtrip (test_visualization.VisualizationTests.test_encoding_roundtrip)
+URL-кодирование сохраняет исходный текст, включая Unicode. ... ok
+test_render_files_and_browser (test_visualization.VisualizationTests.test_render_files_and_browser)
+Результат сохраняется и передается просмотрщику. ... ok
+test_renderer_error_keeps_source (test_visualization.VisualizationTests.test_renderer_error_keeps_source)
+При сбое сервиса исходный PlantUML остается доступным. ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.303s
+
+OK

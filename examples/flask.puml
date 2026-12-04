@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+skinparam backgroundColor #F6F8FC
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam componentStyle rectangle
+title Python dependency graph: flask
+legend bottom
+  A --> B : A requires B
+endlegend
+component "blinker\n1.9.0" as n0 #FFFFFF
+component "click\n8.5.1" as n1 #FFFFFF
+component "flask\n3.1.3" as n2 #D8E9FF
+component "itsdangerous\n2.2.0" as n3 #FFFFFF
+component "jinja2\n3.1.6" as n4 #FFFFFF
+component "markupsafe\n3.0.4" as n5 #FFFFFF
+component "werkzeug\n3.1.9" as n6 #FFFFFF
+n2 --> n0
+n2 --> n1
+n2 --> n3
+n2 --> n4
+n2 --> n5
+n2 --> n6
+n4 --> n5
+n6 --> n5
+@enduml

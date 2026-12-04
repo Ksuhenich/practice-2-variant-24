@@ -8,26 +8,34 @@ from .repository import PyPIRepository
 from .requirements import normalize
 from .test_repository import TestRepository
 from .graph import analyze, build_graph, installation_order
+from .visualization import plantuml, render
+
+
+def print_direct(repository, root, exclude):
+    """Напечатать прямые зависимости после применения фильтра."""
+    dependencies = repository.dependencies(root)
+    names = [item.name + item.specifier for item in dependencies
+             if not exclude or exclude.casefold() not in item.name.casefold()]
+    print("\n".join(names) if names else "Прямых зависимостей нет.")
 
 
 def execute(args):
     """Загрузить данные и выполнить содержательную операцию."""
     repository = (TestRepository(args.repository) if args.test_mode else
-                  PyPIRepository(args.repository))
+                  PyPIRepository(args.repository, args.timeout))
     root = args.package if args.test_mode else normalize(args.package)
     if args.action == "direct":
-        dependencies = repository.dependencies(root)
-        names = [item.name + item.specifier for item in dependencies
-                 if not args.exclude
-                 or args.exclude.casefold() not in item.name.casefold()]
-        print("\n".join(names) if names else "Прямых зависимостей нет.")
+        print_direct(repository, root, args.exclude)
         return 0
-    graph = build_graph(repository, root, args.exclude)
+    graph = build_graph(repository, root, args.exclude, args.max_nodes)
     result = analyze(graph, root)
     if args.action == "order":
         print(" -> ".join(installation_order(result)))
         return 0
-    print(json.dumps(graph, ensure_ascii=False, indent=2))
+    if args.action == "visualize":
+        render(plantuml(result, root, repository.versions), args)
+    else:
+        print(json.dumps(graph, ensure_ascii=False, indent=2))
     for cycle in result.cycles:
         print("Цикл: " + " -> ".join(cycle), file=sys.stderr)
     return 0

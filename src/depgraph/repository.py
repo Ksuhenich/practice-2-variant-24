@@ -49,7 +49,11 @@ class PyPIRepository:
         url = f"{self.base_url}/{quote(name, safe='')}/json"
         try:
             document = json.loads(read_url(url, self.timeout))
+            if not isinstance(document, dict):
+                raise ValueError(f"ожидается объект JSON: {name}")
             info = document["info"]
+            if not isinstance(info, dict):
+                raise ValueError(f"info должен быть объектом: {name}")
             records = info.get("requires_dist") or []
             if not isinstance(records, list):
                 raise ValueError("requires_dist должен быть списком")

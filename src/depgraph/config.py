@@ -31,9 +31,31 @@ def parser():
     result.add_argument("--test-mode", action="store_true")
     result.add_argument("--filter", default="", dest="exclude",
                         help="Исключить имена с этой подстрокой")
-    result.add_argument("--action", default="graph",
-                        choices=["config", "direct", "graph", "order"])
+    result.add_argument("--action", default="visualize",
+                        choices=["config", "direct", "graph", "order",
+                                 "visualize"])
+    result.add_argument("--output", default="build/graph",
+                        help="Префикс выходных .puml и .png")
+    result.add_argument("--no-open", action="store_true")
+    result.add_argument("--timeout", type=int, default=20)
+    result.add_argument("--max-nodes", type=int, default=1000)
+    result.add_argument("--plantuml-server",
+                        default="https://www.plantuml.com/plantuml")
+    result.add_argument("--plantuml-jar", type=Path)
     return result
+
+
+def validate_extra(args):
+    """Проверить ограничения ресурсов и настройки рендерера."""
+    if args.timeout <= 0:
+        raise ValueError("--timeout должен быть положительным")
+    if args.max_nodes <= 0:
+        raise ValueError("--max-nodes должен быть положительным")
+    if not args.output.strip() or Path(args.output).is_dir():
+        raise ValueError("--output должен быть непустым префиксом файла")
+    args.plantuml_server = http_url(args.plantuml_server)
+    if args.plantuml_jar and not args.plantuml_jar.is_file():
+        raise ValueError("--plantuml-jar: файл не найден")
 
 
 def parse_args(argv=None):
@@ -41,6 +63,7 @@ def parse_args(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
+        validate_extra(args)
         if not NAME.fullmatch(args.package):
             raise ValueError("--package: недопустимое имя пакета")
         if args.test_mode:
@@ -50,7 +73,7 @@ def parse_args(argv=None):
                 raise ValueError("--repository: тестовый файл не найден")
         else:
             args.repository = http_url(args.repository)
-        if args.exclude and not NAME.fullmatch(args.exclude):
+        if args.exclude and not re.fullmatch(r"[A-Za-z0-9._-]+", args.exclude):
             raise ValueError("--filter: допустимы буквы, цифры, . _ -")
     except (ValueError, OSError) as error:
         cli.error(str(error))

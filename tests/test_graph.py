@@ -4,9 +4,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from depgraph.graph import analyze, build_graph, installation_order
 from depgraph.test_repository import TestRepository
+from depgraph.requirements import Requirement
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -80,3 +82,19 @@ class GraphTests(unittest.TestCase):
                 filename.write_text(json.dumps(graph), encoding="utf-8")
                 with self.subTest(graph=graph), self.assertRaises(ValueError):
                     TestRepository(filename)
+
+    def test_propagate_extras(self):
+        """Повторно раскрыть пакет при появлении нового extra в другой ветке."""
+        def dependencies(name, extras=frozenset()):
+            """Вернуть ветви, добавляющие extra после первого обхода B."""
+            data = {"A": [("B", set()), ("C", set())],
+                    "C": [("B", {"x"})], "B": [], "D": []}
+            children = data[name] + ([("D", set())]
+                                      if name == "B" and "x" in extras else [])
+            return [Requirement(child, frozenset(extra), "", "")
+                    for child, extra in children]
+
+        repository = SimpleNamespace(dependencies=dependencies)
+        graph = build_graph(repository, "A")
+        self.assertEqual(graph["B"], ["D"])
+        self.assertEqual(graph["D"], [])
