@@ -1,0 +1,74 @@
+{
+  "flask": {
+    "info": {
+      "name": "Flask",
+      "version": "3.1.3",
+      "requires_dist": [
+        "blinker>=1.9.0",
+        "click>=8.1.3",
+        "importlib-metadata>=3.6.0; python_version < \"3.10\"",
+        "itsdangerous>=2.2.0",
+        "jinja2>=3.1.2",
+        "markupsafe>=2.1.1",
+        "werkzeug>=3.1.0",
+        "asgiref>=3.2; extra == \"async\"",
+        "python-dotenv; extra == \"dotenv\""
+      ],
+      "requires_python": ">=3.9"
+    }
+  },
+  "blinker": {
+    "info": {
+      "name": "blinker",
+      "version": "1.9.0",
+      "requires_dist": null,
+      "requires_python": ">=3.9"
+    }
+  },
+  "click": {
+    "info": {
+      "name": "click",
+      "version": "8.5.1",
+      "requires_dist": null,
+      "requires_python": ">=3.10"
+    }
+  },
+  "itsdangerous": {
+    "info": {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "requires_dist": null,
+      "requires_python": ">=3.8"
+    }
+  },
+  "jinja2": {
+    "info": {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "requires_dist": [
+        "MarkupSafe>=2.0",
+        "Babel>=2.7; extra == \"i18n\""
+      ],
+      "requires_python": ">=3.7"
+    }
+  },
+  "markupsafe": {
+    "info": {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "requires_dist": null,
+      "requires_python": ">=3.9"
+    }
+  },
+  "werkzeug": {
+    "info": {
+      "name": "Werkzeug",
+      "version": "3.1.9",
+      "requires_dist": [
+        "markupsafe>=2.1.1",
+        "watchdog>=2.3; extra == \"watchdog\""
+      ],
+      "requires_python": ">=3.9"
+    }
+  }
+}

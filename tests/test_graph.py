@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from depgraph.graph import analyze, build_graph
+from depgraph.graph import analyze, build_graph, installation_order
 from depgraph.test_repository import TestRepository
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -45,6 +45,22 @@ class GraphTests(unittest.TestCase):
         result = analyze(graph, "0")
         self.assertEqual(result.postorder[0], str(size))
         self.assertEqual(len(result.postorder), size + 1)
+
+    def test_installation_order(self):
+        """Каждая зависимость предшествует использующему ее пакету."""
+        graph = build_graph(TestRepository(EXAMPLES / "diamond.json"), "A")
+        order = installation_order(analyze(graph, "A"))
+        positions = {name: index for index, name in enumerate(order)}
+        for parent, children in graph.items():
+            for child in children:
+                self.assertLess(positions[child], positions[parent])
+        self.assertEqual(order, ["D", "B", "C", "A"])
+
+    def test_cycle_has_no_installation_order(self):
+        """Не выдавать произвольный порядок цикла за топологический."""
+        repo = TestRepository(EXAMPLES / "cycle.json")
+        with self.assertRaises(ValueError):
+            installation_order(analyze(build_graph(repo, "A"), "A"))
 
     def test_missing_node_and_limit(self):
         """Ненайденный корень и слишком большой граф дают ошибку."""

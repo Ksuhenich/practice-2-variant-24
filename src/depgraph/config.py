@@ -32,7 +32,7 @@ def parser():
     result.add_argument("--filter", default="", dest="exclude",
                         help="Исключить имена с этой подстрокой")
     result.add_argument("--action", default="graph",
-                        choices=["config", "direct", "graph"])
+                        choices=["config", "direct", "graph", "order"])
     return result
 
 

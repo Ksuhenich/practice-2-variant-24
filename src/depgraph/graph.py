@@ -74,3 +74,10 @@ def analyze(graph, root):
             stack.append((child, iter(graph[child])))
     return Analysis(graph, postorder, cycles)
 
+
+def installation_order(result):
+    """Вернуть зависимости перед потребителями; для циклов порядка нет."""
+    if result.cycles:
+        description = "; ".join(" -> ".join(cycle) for cycle in result.cycles)
+        raise ValueError("порядок загрузки невозможен: циклы " + description)
+    return result.postorder
