@@ -1,9 +1,33 @@
 """Точка входа CLI."""
 
 import sys
+import json
 
 from .config import parse_args
 from .repository import PyPIRepository
+from .requirements import normalize
+from .test_repository import TestRepository
+from .graph import analyze, build_graph
+
+
+def execute(args):
+    """Загрузить данные и выполнить содержательную операцию."""
+    repository = (TestRepository(args.repository) if args.test_mode else
+                  PyPIRepository(args.repository))
+    root = args.package if args.test_mode else normalize(args.package)
+    if args.action == "direct":
+        dependencies = repository.dependencies(root)
+        names = [item.name + item.specifier for item in dependencies
+                 if not args.exclude
+                 or args.exclude.casefold() not in item.name.casefold()]
+        print("\n".join(names) if names else "Прямых зависимостей нет.")
+        return 0
+    graph = build_graph(repository, root, args.exclude)
+    result = analyze(graph, root)
+    print(json.dumps(graph, ensure_ascii=False, indent=2))
+    for cycle in result.cycles:
+        print("Цикл: " + " -> ".join(cycle), file=sys.stderr)
+    return 0
 
 
 def main(argv=None):
@@ -14,14 +38,7 @@ def main(argv=None):
             print(f"{key}={value}")
         return 0
     try:
-        if args.test_mode:
-            raise ValueError("тестовый граф будет реализован на этапе 3")
-        repository = PyPIRepository(args.repository)
-        dependencies = repository.dependencies(args.package)
-        for item in dependencies:
-            print(item.name + item.specifier)
-        if not dependencies:
-            print("Прямых зависимостей нет.")
+        return execute(args)
     except (ValueError, OSError, RecursionError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
