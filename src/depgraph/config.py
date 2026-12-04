@@ -31,8 +31,8 @@ def parser():
     result.add_argument("--test-mode", action="store_true")
     result.add_argument("--filter", default="", dest="exclude",
                         help="Исключить имена с этой подстрокой")
-    result.add_argument("--action", default="direct",
-                        choices=["config", "direct"])
+    result.add_argument("--action", default="graph",
+                        choices=["config", "direct", "graph"])
     return result
 
 
