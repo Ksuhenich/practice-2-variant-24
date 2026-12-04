@@ -1,0 +1,43 @@
+test_invalid_parameters (test_config.ConfigTests.test_invalid_parameters)
+Ошибки имени, URL, файла, фильтра и режима имеют код 2. ... ok
+test_valid (test_config.ConfigTests.test_valid)
+Параметры по умолчанию и фильтр сохраняются. ... ok
+test_bad_url_has_argument_exit_code (test_config_edges.UrlTests.test_bad_url_has_argument_exit_code)
+Ошибка URL в CLI имеет код 2 и не сопровождается traceback. ... ok
+test_bad_urls (test_config_edges.UrlTests.test_bad_urls)
+Не допускать управляющие символы, пробелы, пароль и плохой порт. ... ok
+test_good_urls (test_config_edges.UrlTests.test_good_urls)
+Допускаются HTTPS, IPv6, порт и percent-encoding пути. ... ok
+test_bad_fields_leave_cache_empty (test_metadata_edges.MetadataTests.test_bad_fields_leave_cache_empty)
+Повторный запрос после ошибки не использует частичный кеш. ... ok
+test_network_errors_are_value_errors (test_metadata_edges.MetadataTests.test_network_errors_are_value_errors)
+Сетевые сбои обрабатываются CLI без аварийного стека. ... ok
+test_response_limit (test_metadata_edges.MetadataTests.test_response_limit)
+Ответ больше лимита не передается в JSON-парсер. ... ok
+test_valid_response_after_failure (test_metadata_edges.MetadataTests.test_valid_response_after_failure)
+Следующий корректный ответ восстанавливает работу репозитория. ... ok
+test_invalid_records (test_metadata_edges.SyntaxEdgeTests.test_invalid_records)
+Ошибочные имена, extras, скобки и операторы отклоняются. ... ok
+test_marker_syntax_errors (test_metadata_edges.SyntaxEdgeTests.test_marker_syntax_errors)
+Неполные выражения и неизвестные имена дают понятную ошибку. ... ok
+test_normalized_extras (test_metadata_edges.SyntaxEdgeTests.test_normalized_extras)
+Регистр, точка, дефис и underscore нормализуются с обеих сторон. ... ok
+test_valid_record_forms (test_metadata_edges.SyntaxEdgeTests.test_valid_record_forms)
+Сохранены ограничения, пустые extras и одна завершающая запятая. ... ok
+test_zero_padded_prefixes (test_metadata_edges.SyntaxEdgeTests.test_zero_padded_prefixes)
+Короткий release дополняется нулями также для ~= и wildcard. ... ok
+test_broken_metadata (test_repository.RepositoryTests.test_broken_metadata)
+Отсутствующий info дает управляемую ошибку. ... ok
+test_json_and_cache (test_repository.RepositoryTests.test_json_and_cache)
+Повторный запрос не обращается к сети. ... ok
+test_extras_and_names (test_repository.RequirementTests.test_extras_and_names)
+Имя и extras нормализуются; версионное ограничение сохранено. ... ok
+test_invalid_requirements (test_repository.RequirementTests.test_invalid_requirements)
+Некорректные данные не исполняются и не игнорируются. ... ok
+test_marker_precedence (test_repository.RequirementTests.test_marker_precedence)
+and вычисляется раньше or, скобки меняют приоритет. ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.284s
+
+OK

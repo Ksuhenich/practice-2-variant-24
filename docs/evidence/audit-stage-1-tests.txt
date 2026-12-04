@@ -1,0 +1,15 @@
+test_invalid_parameters (test_config.ConfigTests.test_invalid_parameters)
+Ошибки имени, URL, файла, фильтра и режима имеют код 2. ... ok
+test_valid (test_config.ConfigTests.test_valid)
+Параметры по умолчанию и фильтр сохраняются. ... ok
+test_bad_url_has_argument_exit_code (test_config_edges.UrlTests.test_bad_url_has_argument_exit_code)
+Ошибка URL в CLI имеет код 2 и не сопровождается traceback. ... ok
+test_bad_urls (test_config_edges.UrlTests.test_bad_urls)
+Не допускать управляющие символы, пробелы, пароль и плохой порт. ... ok
+test_good_urls (test_config_edges.UrlTests.test_good_urls)
+Допускаются HTTPS, IPv6, порт и percent-encoding пути. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

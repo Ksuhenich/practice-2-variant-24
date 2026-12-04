@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from depgraph.markers import active, environment
+from depgraph.markers import active, environment, version_compare
 from depgraph.repository import PyPIRepository
 from depgraph.requirements import parse_requirement
 
@@ -60,3 +60,31 @@ class RequirementTests(unittest.TestCase):
             active("unknown == 'x'")
         with self.assertRaises(ValueError):
             active("__import__('os')")
+
+    def test_version_operators(self):
+        """Совместимые версии, нулевые компоненты, wildcard и включение."""
+        values = dict(environment(), python_version="3.12")
+        self.assertTrue(active("python_version == '3.12.0'", values=values))
+        self.assertTrue(active("python_version ~= '3.12.0'", values=values))
+        self.assertTrue(active("python_version == '3.*'", values=values))
+        self.assertFalse(active("python_version ~= '3.13'", values=values))
+        self.assertTrue(active("os_name in 'nt,posix'", values=values))
+        with self.assertRaises(ValueError):
+            active("python_version >= '3.12rc1'", values=values)
+
+    def test_compatible_release_boundaries(self):
+        """~= дополняет нижнюю границу нулями и ограничивает префикс."""
+        self.assertTrue(version_compare("3.12", "~=", "3.12.0"))
+        self.assertTrue(version_compare("3.12.9", "~=", "3.12.0"))
+        self.assertFalse(version_compare("3.13", "~=", "3.12.0"))
+        self.assertFalse(version_compare("3.11.9", "~=", "3.12.0"))
+        with self.assertRaises(ValueError):
+            version_compare("3.12", "~=", "3")
+
+    def test_wildcard_and_invalid_operator(self):
+        """Обе формы wildcard и ошибка оператора сохраняются при разбиении."""
+        self.assertTrue(version_compare("3.12.1", "==", "3.12.*"))
+        self.assertFalse(version_compare("3.12.1", "!=", "3.12.*"))
+        self.assertTrue(version_compare("3.13", "!=", "3.12.*"))
+        with self.assertRaises(ValueError):
+            version_compare("3.12", "unsupported", "3.12")

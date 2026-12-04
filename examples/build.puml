@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam backgroundColor #F6F8FC
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam componentStyle rectangle
+title Python dependency graph: build
+legend bottom
+  A --> B : A requires B
+endlegend
+component "build\n1.6.1" as n0 #D8E9FF
+component "colorama\n0.4.6" as n1 #FFFFFF
+component "packaging\n26.3" as n2 #FFFFFF
+component "pyproject-hooks\n1.3.3" as n3 #FFFFFF
+n0 --> n1
+n0 --> n2
+n0 --> n3
+@enduml

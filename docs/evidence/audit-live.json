@@ -1,0 +1,97 @@
+{
+  "requests": {
+    "versions": {
+      "requests": "2.34.2",
+      "charset-normalizer": "3.5.3",
+      "idna": "3.22",
+      "urllib3": "2.8.1",
+      "certifi": "2026.11.20"
+    },
+    "graph": {
+      "requests": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ],
+      "charset-normalizer": [],
+      "idna": [],
+      "urllib3": [],
+      "certifi": []
+    },
+    "order": [
+      "certifi",
+      "charset-normalizer",
+      "idna",
+      "urllib3",
+      "requests"
+    ],
+    "png_bytes": 9984
+  },
+  "flask": {
+    "versions": {
+      "flask": "3.1.3",
+      "blinker": "1.9.0",
+      "click": "8.5.1",
+      "itsdangerous": "2.2.0",
+      "jinja2": "3.1.6",
+      "markupsafe": "3.0.4",
+      "werkzeug": "3.1.9"
+    },
+    "graph": {
+      "flask": [
+        "blinker",
+        "click",
+        "itsdangerous",
+        "jinja2",
+        "markupsafe",
+        "werkzeug"
+      ],
+      "blinker": [],
+      "click": [],
+      "itsdangerous": [],
+      "jinja2": [
+        "markupsafe"
+      ],
+      "markupsafe": [],
+      "werkzeug": [
+        "markupsafe"
+      ]
+    },
+    "order": [
+      "blinker",
+      "click",
+      "itsdangerous",
+      "markupsafe",
+      "jinja2",
+      "werkzeug",
+      "flask"
+    ],
+    "png_bytes": 15183
+  },
+  "build": {
+    "versions": {
+      "build": "1.6.1",
+      "packaging": "26.4",
+      "pyproject-hooks": "1.3.3",
+      "colorama": "0.4.6"
+    },
+    "graph": {
+      "build": [
+        "colorama",
+        "packaging",
+        "pyproject-hooks"
+      ],
+      "packaging": [],
+      "pyproject-hooks": [],
+      "colorama": []
+    },
+    "order": [
+      "colorama",
+      "packaging",
+      "pyproject-hooks",
+      "build"
+    ],
+    "png_bytes": 7612
+  }
+}
