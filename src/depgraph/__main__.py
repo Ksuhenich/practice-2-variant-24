@@ -7,7 +7,7 @@ from .config import parse_args
 from .repository import PyPIRepository
 from .requirements import normalize
 from .test_repository import TestRepository
-from .graph import analyze, build_graph
+from .graph import analyze, build_graph, installation_order
 
 
 def execute(args):
@@ -24,6 +24,9 @@ def execute(args):
         return 0
     graph = build_graph(repository, root, args.exclude)
     result = analyze(graph, root)
+    if args.action == "order":
+        print(" -> ".join(installation_order(result)))
+        return 0
     print(json.dumps(graph, ensure_ascii=False, indent=2))
     for cycle in result.cycles:
         print("Цикл: " + " -> ".join(cycle), file=sys.stderr)

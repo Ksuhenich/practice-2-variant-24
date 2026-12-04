@@ -1,0 +1,4 @@
+build==1.6.1
+├── colorama [required: Any, installed: 0.4.6]
+├── packaging [required: >=24.0, installed: 26.3]
+└── pyproject_hooks [required: Any, installed: 1.3.3]

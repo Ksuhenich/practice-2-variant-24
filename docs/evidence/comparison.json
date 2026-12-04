@@ -1,0 +1,164 @@
+{
+  "requests": {
+    "versions": {
+      "requests": "2.34.2",
+      "charset-normalizer": "3.5.2",
+      "idna": "3.20",
+      "urllib3": "2.8.0",
+      "certifi": "2026.10.23"
+    },
+    "graph": {
+      "requests": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ],
+      "charset-normalizer": [],
+      "idna": [],
+      "urllib3": [],
+      "certifi": []
+    },
+    "our_order": [
+      "certifi",
+      "charset-normalizer",
+      "idna",
+      "urllib3",
+      "requests"
+    ],
+    "pip_order": [
+      "urllib3",
+      "idna",
+      "charset-normalizer",
+      "certifi",
+      "requests"
+    ],
+    "pip_order_valid": true,
+    "reference_graph": {
+      "requests": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ],
+      "urllib3": [],
+      "idna": [],
+      "charset-normalizer": [],
+      "certifi": []
+    },
+    "graphs_equal": true
+  },
+  "flask": {
+    "versions": {
+      "flask": "3.1.3",
+      "blinker": "1.9.0",
+      "click": "8.5.1",
+      "itsdangerous": "2.2.0",
+      "jinja2": "3.1.6",
+      "markupsafe": "3.0.4",
+      "werkzeug": "3.1.9"
+    },
+    "graph": {
+      "flask": [
+        "blinker",
+        "click",
+        "itsdangerous",
+        "jinja2",
+        "markupsafe",
+        "werkzeug"
+      ],
+      "blinker": [],
+      "click": [],
+      "itsdangerous": [],
+      "jinja2": [
+        "markupsafe"
+      ],
+      "markupsafe": [],
+      "werkzeug": [
+        "markupsafe"
+      ]
+    },
+    "our_order": [
+      "blinker",
+      "click",
+      "itsdangerous",
+      "markupsafe",
+      "jinja2",
+      "werkzeug",
+      "flask"
+    ],
+    "pip_order": [
+      "markupsafe",
+      "itsdangerous",
+      "click",
+      "blinker",
+      "werkzeug",
+      "jinja2",
+      "flask"
+    ],
+    "pip_order_valid": true,
+    "reference_graph": {
+      "flask": [
+        "blinker",
+        "click",
+        "itsdangerous",
+        "jinja2",
+        "markupsafe",
+        "werkzeug"
+      ],
+      "werkzeug": [
+        "markupsafe"
+      ],
+      "markupsafe": [],
+      "jinja2": [
+        "markupsafe"
+      ],
+      "itsdangerous": [],
+      "click": [],
+      "blinker": []
+    },
+    "graphs_equal": true
+  },
+  "build": {
+    "versions": {
+      "build": "1.6.1",
+      "packaging": "26.3",
+      "pyproject-hooks": "1.3.3",
+      "colorama": "0.4.6"
+    },
+    "graph": {
+      "build": [
+        "colorama",
+        "packaging",
+        "pyproject-hooks"
+      ],
+      "packaging": [],
+      "pyproject-hooks": [],
+      "colorama": []
+    },
+    "our_order": [
+      "colorama",
+      "packaging",
+      "pyproject-hooks",
+      "build"
+    ],
+    "pip_order": [
+      "pyproject-hooks",
+      "packaging",
+      "colorama",
+      "build"
+    ],
+    "pip_order_valid": true,
+    "reference_graph": {
+      "build": [
+        "colorama",
+        "packaging",
+        "pyproject-hooks"
+      ],
+      "pyproject-hooks": [],
+      "packaging": [],
+      "colorama": []
+    },
+    "graphs_equal": true
+  }
+}
