@@ -1,7 +1,11 @@
 # Практическая работа №2. Граф зависимостей Python-пакетов
 
+Для показа готовой программы выберите `main` и запустите `tests.bat`.
+Для показа истории пяти этапов выберите `audit-stage-5` и вкладку History.
+В репозитории оставлены `main` и `audit-stage-1` ... `audit-stage-5`.
+
 Для поэтапной проверки используйте
-[audited-stages](https://github.com/Ksuhenich/practice-2-variant-24/tree/audited-stages).
+[audit-stage-5](https://github.com/Ksuhenich/practice-2-variant-24/tree/audit-stage-5).
 В этой ветке ровно пять последовательных коммитов второй практики.
 Каждый отдельно проверен по ограничениям сложности и оформления.
 Проверенные снимки: `audit-stage-1` … `audit-stage-5`.
@@ -195,12 +199,12 @@ PNG из `build/` исключены из Git как бинарные артеф
 
 Работа №2 размещена в отдельном репозитории
 [Ksuhenich/practice-2-variant-24](https://github.com/Ksuhenich/practice-2-variant-24).
-Готовая работа находится в `main` и `audited-stages`;
+Готовая работа находится в `main` и `audit-stage-5`;
 исправленные этапы — в `audit-stage-1` … `audit-stage-5`.
 История пяти этапов второй работы сохранена.
 
 ```sh
-git clone --branch audited-stages https://github.com/Ksuhenich/practice-2-variant-24.git
+git clone --branch audit-stage-5 https://github.com/Ksuhenich/practice-2-variant-24.git
 cd practice-2-variant-24
 ```
 
