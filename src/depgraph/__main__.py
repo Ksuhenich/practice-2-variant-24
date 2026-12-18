@@ -13,6 +13,8 @@ from .visualization import plantuml, render
 
 def print_direct(repository, root, exclude):
     """Напечатать прямые зависимости после применения фильтра."""
+    if exclude and exclude.casefold() in root.casefold():
+        raise ValueError("корневой пакет исключен фильтром")
     dependencies = repository.dependencies(root)
     names = [item.name + item.specifier for item in dependencies
              if not exclude or exclude.casefold() not in item.name.casefold()]
@@ -53,7 +55,6 @@ def main(argv=None):
     except (ValueError, OSError, RecursionError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
-    return 0
 
 
 if __name__ == "__main__":

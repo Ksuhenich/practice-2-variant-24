@@ -1,6 +1,5 @@
 """Безопасный разбор маркеров окружения без eval и сторонних библиотек."""
 
-import ast
 import operator
 import os
 import platform
@@ -62,14 +61,16 @@ def compatible_release(first, second):
     if len(second) < MIN_COMPATIBLE_PARTS:
         raise ValueError("~= требует минимум две компоненты версии")
     lower = first + (0,) * max(0, len(second) - len(first))
-    return lower >= second and first[:len(second)-1] == second[:-1]
+    return lower >= second and lower[:len(second)-1] == second[:-1]
 
 
 def version_compare(left, op, right):
     """Сравнить поддерживаемые версии с дополнением нулями."""
     if right.endswith(".*") and op in {"==", "!="}:
         prefix = release(right[:-2])
-        equal = release(left)[:len(prefix)] == prefix
+        first = release(left)
+        first += (0,) * max(0, len(prefix) - len(first))
+        equal = first[:len(prefix)] == prefix
         return equal if op == "==" else not equal
     first, second = release(left), release(right)
     if op == "~=":
@@ -95,6 +96,13 @@ def compare(left, op, right, version=False):
     if op not in OPERATORS:
         raise ValueError(f"оператор маркера не поддержан: {op}")
     return OPERATORS[op](left, right)
+
+
+def compare_extra(left, op, right):
+    """Сравнивать имена extras после нормализации регистра и разделителей."""
+    left = re.sub(r"[-_.]+", "-", left).lower()
+    right = re.sub(r"[-_.]+", "-", right).lower()
+    return compare(left, op, right)
 
 
 class MarkerParser:
@@ -124,7 +132,9 @@ class MarkerParser:
         """Разобрать строку или известную переменную."""
         value = self.take()
         if value.startswith(("'", '"')):
-            return ast.literal_eval(value), False
+            if "\\" in value:
+                raise ValueError("escape-последовательности маркера запрещены")
+            return value[1:-1], False
         if value not in self.values:
             raise ValueError(f"неизвестная переменная маркера: {value}")
         return self.values[value], value in VERSION_FIELDS
@@ -137,13 +147,17 @@ class MarkerParser:
             if self.take() != ")":
                 raise ValueError("ожидается закрывающая скобка маркера")
             return value
+        left_name = self.peek()
         left, left_version = self.value()
         op = self.take()
         if op == "not":
             if self.take() != "in":
                 raise ValueError("ожидается not in")
             op = "not in"
+        right_name = self.peek()
         right, right_version = self.value()
+        if "extra" in {left_name, right_name}:
+            return compare_extra(left, op, right)
         return compare(left, op, right, left_version or right_version)
 
     def conjunction(self):

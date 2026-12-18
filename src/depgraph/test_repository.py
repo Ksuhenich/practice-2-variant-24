@@ -7,13 +7,23 @@ from pathlib import Path
 from .requirements import Requirement
 
 
+def unique_nodes(pairs):
+    """Отклонить повторное описание узла, которое JSON обычно перезапишет."""
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError(f"повторное описание пакета: {name}")
+        result[name] = value
+    return result
+
+
 class TestRepository:
     """Проверенный граф с именами из заглавных латинских букв."""
 
     def __init__(self, filename):
         """Прочитать граф и проверить ссылки, типы и имена всех узлов."""
         source = Path(filename).read_text(encoding="utf-8-sig")
-        graph = json.loads(source)
+        graph = json.loads(source, object_pairs_hook=unique_nodes)
         if not isinstance(graph, dict) or not graph:
             raise ValueError("тестовый репозиторий должен быть объектом JSON")
         for name, dependencies in graph.items():

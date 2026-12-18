@@ -8,8 +8,15 @@ from urllib.parse import urlsplit
 NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?")
 
 
+def validate_url_text(value):
+    """Отклонить пробелы, управляющие символы и неэкранированный Unicode."""
+    if not value.isascii() or re.search(r"[\x00-\x20\x7f\\]", value):
+        raise ValueError("URL должен быть ASCII без пробелов и backslash")
+
+
 def http_url(value):
     """Проверить URL и вернуть адрес без завершающего слеша."""
+    validate_url_text(value)
     parts = urlsplit(value)
     if parts.scheme not in {"http", "https"} or not parts.hostname:
         raise ValueError("ожидается полный HTTP(S)-адрес")

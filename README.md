@@ -1,10 +1,10 @@
 # Практическая работа №2. Граф зависимостей Python-пакетов
 
 Для поэтапной проверки используйте
-[validated-stages](https://github.com/Ksuhenich/practice-2-variant-24/tree/validated-stages).
+[audited-stages](https://github.com/Ksuhenich/practice-2-variant-24/tree/audited-stages).
 В этой ветке ровно пять последовательных коммитов второй практики.
 Каждый отдельно проверен по ограничениям сложности и оформления.
-Исправленные снимки: `validated-stage-1` … `validated-stage-5`.
+Проверенные снимки: `audit-stage-1` … `audit-stage-5`.
 Старые хеши из прежней истории сохраняют старый код и могут повторить
 замечания валидатора; для повторной сдачи нужна указанная ветка.
 
@@ -16,7 +16,7 @@ Python-пакетов по PyPI JSON API. В рабочем коде тольк�
 PlantUML используется исключительно для рисования уже построенного графа.
 
 Исправления замечаний и результаты проверки: [VALIDATION](docs/VALIDATION.md).
-Актуальные версии этапов: `stage-1` … `stage-5`.
+Актуальные версии этапов: `audit-stage-1` … `audit-stage-5`.
 Для проверки отдельных этапов используйте эти ветки: исторические коммиты
 этапов 2–4 сохраняют прежние нарушения. Финальная версия — `main`.
 
@@ -195,16 +195,48 @@ PNG из `build/` исключены из Git как бинарные артеф
 
 Работа №2 размещена в отдельном репозитории
 [Ksuhenich/practice-2-variant-24](https://github.com/Ksuhenich/practice-2-variant-24).
-Готовая работа находится в `main`, исправленные этапы — в `stage-1` … `stage-5`.
+Готовая работа находится в `main` и `audited-stages`;
+исправленные этапы — в `audit-stage-1` … `audit-stage-5`.
 История пяти этапов второй работы сохранена.
 
 ```sh
-git clone https://github.com/Ksuhenich/practice-2-variant-24.git
+git clone --branch audited-stages https://github.com/Ksuhenich/practice-2-variant-24.git
 cd practice-2-variant-24
 ```
 
 При клонировании история загружается автоматически.
 `.gitignore` исключает изображения, кеши и архивы.
+
+## Расширенная проверка 18.12.2026
+
+43 автоматических теста проходят. Один из тестов проверяет 150 случайных
+графов: достижимость сверяется отдельным обходом, циклы и порядок -
+независимым алгоритмом Кана. Проверены Radon и McCabe <=10, PEP8 и имена
+через Flake8 с pep8-naming. В коде и тестах Python-строки <=80 символов,
+функции <=40 строк, аргументы <=7. Инструменты проверки не входят
+в зависимости приложения. Валидатор преподавателя недоступен.
+
+Исправлены обработка плохих URL/обрывов HTTP, атомарность кеша при
+ошибках метаданных, валидация имен/extras/ограничений Requires-Dist,
+нормализация extras, сравнения версий с нулевыми компонентами и
+повторяющиеся ключи тестового JSON. Некорректные escape-последовательности
+маркеров дают управляемую ошибку. В direct исключенный корень отклоняется.
+
+Выполнены живые запросы PyPI и рендер PNG для requests, Flask и build;
+проверен порядок зависимостей и ответ 404 для отсутствующего пакета.
+Это не повторное сравнение с pip: историческое сравнение с pip/pipdeptree
+от 14.11.2026 сохранено отдельно. Подробности - `docs/AUDIT.md`.
+
+URL принимает ASCII без пробелов и управляющих символов. Unicode-путь
+нужно кодировать percent-encoding, международный домен - IDNA/punycode.
+
+Ссылки для повторной сдачи:
+
+- [Этап 1](https://github.com/Ksuhenich/practice-2-variant-24/tree/audit-stage-1)
+- [Этап 2](https://github.com/Ksuhenich/practice-2-variant-24/tree/audit-stage-2)
+- [Этап 3](https://github.com/Ksuhenich/practice-2-variant-24/tree/audit-stage-3)
+- [Этап 4](https://github.com/Ksuhenich/practice-2-variant-24/tree/audit-stage-4)
+- [Этап 5](https://github.com/Ksuhenich/practice-2-variant-24/tree/audit-stage-5)
 
 ## Источники
 

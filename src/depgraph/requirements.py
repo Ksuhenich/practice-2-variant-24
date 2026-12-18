@@ -7,8 +7,10 @@ from .markers import active
 
 PATTERN = re.compile(
     r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)"
-    r"\s*(?:\[([A-Za-z0-9._, -]+)\])?\s*(.*)$"
+    r"\s*(?:\[([A-Za-z0-9._, -]*)\])?\s*(.*)$"
 )
+IDENTIFIER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?")
+SPECIFIER = re.compile(r"(===|==|!=|<=|>=|~=|<|>)\s*[A-Za-z0-9][\w.!+*-]*")
 
 
 def normalize(name):
@@ -30,6 +32,33 @@ class Requirement:
         return active(self.marker, extras)
 
 
+def parse_specifier(source):
+    """Проверить операторы версионных ограничений и парность скобок."""
+    source = source.strip()
+    if source.startswith("(") and source.endswith(")"):
+        source = source[1:-1].strip()
+        if not source:
+            raise ValueError("пустое ограничение в скобках")
+    if not source:
+        return source
+    if "@" in source:
+        raise ValueError("прямые URL-зависимости не поддерживаются")
+    parts = source.removesuffix(",").split(",")
+    if any(not SPECIFIER.fullmatch(part.strip()) for part in parts):
+        raise ValueError(f"неподдерживаемое ограничение: {source}")
+    return source
+
+
+def parse_extras(source):
+    """Проверить имена extras, не пропуская пустые элементы списка."""
+    if source is None or not source.strip():
+        return frozenset()
+    items = [item.strip() for item in source.split(",")]
+    if any(not IDENTIFIER.fullmatch(item) for item in items):
+        raise ValueError(f"неверные extras: {source}")
+    return frozenset(normalize(item) for item in items)
+
+
 def parse_requirement(source):
     """Разобрать обычную именованную зависимость; URL отклоняются явно."""
     if not isinstance(source, str):
@@ -39,12 +68,10 @@ def parse_requirement(source):
     if not match:
         raise ValueError(f"неверный Requires-Dist: {source}")
     name, extra_text, specifier = match.groups()
-    specifier = specifier.strip().strip("()").strip()
-    if "@" in specifier:
-        raise ValueError("прямые URL-зависимости не поддерживаются")
-    if specifier and not re.fullmatch(r"[<>=!~0-9A-Za-z.*+, _-]+", specifier):
-        raise ValueError(f"неподдерживаемое ограничение: {specifier}")
-    extras = frozenset(normalize(item.strip())
-                       for item in (extra_text or "").split(",")
-                       if item.strip())
+    if not IDENTIFIER.fullmatch(name):
+        raise ValueError(f"неверное имя зависимости: {name}")
+    if ";" in source and not marker.strip():
+        raise ValueError("пустой маркер после точки с запятой")
+    specifier = parse_specifier(specifier)
+    extras = parse_extras(extra_text)
     return Requirement(normalize(name), extras, specifier, marker.strip())

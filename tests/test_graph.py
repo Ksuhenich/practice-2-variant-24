@@ -89,8 +89,8 @@ class GraphTests(unittest.TestCase):
             """Вернуть ветви, добавляющие extra после первого обхода B."""
             data = {"A": [("B", set()), ("C", set())],
                     "C": [("B", {"x"})], "B": [], "D": []}
-            children = data[name] + ([("D", set())]
-                                      if name == "B" and "x" in extras else [])
+            children = data[name] + (
+                [("D", set())] if name == "B" and "x" in extras else [])
             return [Requirement(child, frozenset(extra), "", "")
                     for child, extra in children]
 

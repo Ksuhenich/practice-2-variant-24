@@ -83,3 +83,24 @@ class VisualizationTests(unittest.TestCase):
                     render("@startuml\n@enduml", args)
             self.assertTrue(Path(args.output + ".puml").is_file())
             self.assertFalse(Path(args.output + ".png").exists())
+
+    def test_direct_filter_rejects_root(self):
+        """direct отклоняет корень, исключенный пользовательским фильтром."""
+        arguments = ["--package", "A", "--test-mode", "--action", "direct",
+                     "--repository", str(EXAMPLES / "diamond.json"),
+                     "--filter", "a"]
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(main(arguments), 1)
+        self.assertIn("корневой пакет", errors.getvalue())
+
+    def test_local_renderer_timeout_and_missing_java(self):
+        """Недоступная Java и тайм-аут не дают необработанный traceback."""
+        from subprocess import TimeoutExpired
+        from depgraph.visualization import local_png
+
+        for error in [OSError("missing Java"), TimeoutExpired("java", 1)]:
+            with self.subTest(error=type(error).__name__):
+                with patch("depgraph.visualization.subprocess.run",
+                           side_effect=error):
+                    with self.assertRaises(ValueError):
+                        local_png("@startuml\n@enduml", "plantuml.jar", 1)

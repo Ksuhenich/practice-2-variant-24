@@ -1,6 +1,8 @@
 """Получение JSON-метаданных через стандартную библиотеку Python."""
 
 import json
+import re
+from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -19,11 +21,35 @@ def read_url(url, timeout=TIMEOUT):
             data = response.read(MAX_RESPONSE + 1)
     except HTTPError as error:
         raise ValueError(f"HTTP {error.code}: {url}") from error
-    except (URLError, TimeoutError, OSError) as error:
+    except (URLError, TimeoutError, OSError, HTTPException) as error:
         raise ValueError(f"ошибка сети: {error}") from error
     if len(data) > MAX_RESPONSE:
         raise ValueError("ответ сервера превышает 8 МиБ")
     return data
+
+
+def metadata_info(data, name):
+    """Проверить структуру метаданных до записи в кеш."""
+    document = json.loads(data)
+    if not isinstance(document, dict):
+        raise ValueError(f"ожидается объект JSON: {name}")
+    info = document.get("info")
+    if not isinstance(info, dict):
+        raise ValueError(f"info должен быть объектом: {name}")
+    version = info.get("version")
+    if not isinstance(version, str) or not re.fullmatch(r"[\w.!+-]+", version):
+        raise ValueError(f"неверная версия пакета {name}")
+    return info
+
+
+def metadata_requirements(info):
+    """Принять только список Requires-Dist либо отсутствующее/null поле."""
+    records = info.get("requires_dist")
+    if records is None:
+        records = []
+    if not isinstance(records, list):
+        raise ValueError("requires_dist должен быть списком")
+    return [parse_requirement(item) for item in records]
 
 
 class PyPIRepository:
@@ -47,18 +73,8 @@ class PyPIRepository:
     def load(self, name):
         """Самостоятельно извлечь info.requires_dist из JSON API."""
         url = f"{self.base_url}/{quote(name, safe='')}/json"
-        try:
-            document = json.loads(read_url(url, self.timeout))
-            if not isinstance(document, dict):
-                raise ValueError(f"ожидается объект JSON: {name}")
-            info = document["info"]
-            if not isinstance(info, dict):
-                raise ValueError(f"info должен быть объектом: {name}")
-            records = info.get("requires_dist") or []
-            if not isinstance(records, list):
-                raise ValueError("requires_dist должен быть списком")
-            self.cache[name] = [parse_requirement(item) for item in records]
-            self.versions[name] = str(info["version"])
-            self.raw[name] = {"info": info}
-        except (KeyError, TypeError, UnicodeError) as error:
-            raise ValueError(f"неверные метаданные пакета {name}") from error
+        info = metadata_info(read_url(url, self.timeout), name)
+        requirements = metadata_requirements(info)
+        self.versions[name] = info["version"]
+        self.raw[name] = {"info": info}
+        self.cache[name] = requirements

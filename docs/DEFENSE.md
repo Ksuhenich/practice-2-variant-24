@@ -61,5 +61,6 @@ pip решает более сложную задачу: подбирает со
 7. `demo.bat` — изображения трех реальных пакетов.
 8. Логи сравнения pip и pipdeptree в папке evidence.
 
-Вторая работа: ветка practical-2 в Ksuhenich/config-management-24.
+Вторая работа: репозиторий Ksuhenich/practice-2-variant-24.
+Пять этапов: audit-stage-1 ... audit-stage-5.
 Очная защита выполняется самостоятельно.
